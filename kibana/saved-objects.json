@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "savedObjectsVersion": "8.11.0"
+  },
+  "objects": [
+    {
+      "id": "anomaly-detector-index-pattern",
+      "type": "index-pattern",
+      "attributes": {
+        "title": "logs-*",
+        "timeFieldName": "timestamp",
+        "fields": "[]"
+      }
+    },
+    {
+      "id": "anomaly-alerts-index-pattern",
+      "type": "index-pattern",
+      "attributes": {
+        "title": "anomaly-alerts",
+        "timeFieldName": "timestamp",
+        "fields": "[]"
+      }
+    },
+    {
+      "id": "anomaly-detector-dashboard",
+      "type": "dashboard",
+      "attributes": {
+        "title": "Anomaly Detector Overview",
+        "description": "Real-time log anomaly detection dashboard — score distribution, error rates, and critical events",
+        "panelsJSON": "[]",
+        "optionsJSON": "{\"useMargins\":true,\"syncColors\":false,\"hidePanelTitles\":false}",
+        "timeRestore": true,
+        "timeTo": "now",
+        "timeFrom": "now-1h",
+        "refreshInterval": {
+          "pause": false,
+          "value": 30000
+        }
+      }
+    }
+  ]
+}

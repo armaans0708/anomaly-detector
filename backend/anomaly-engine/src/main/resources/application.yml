@@ -1,0 +1,66 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: anomaly-engine
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: anomaly-engine
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.anomaly.common"
+        spring.json.value.default.type: "com.anomaly.common.LogEvent"
+        max.poll.records: 100
+        fetch.min.bytes: 1024
+        fetch.max.wait.ms: 500
+
+  mail:
+    host:     ${SMTP_HOST:smtp.gmail.com}
+    port:     ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+elasticsearch:
+  host: ${ELASTICSEARCH_HOST:localhost}
+  port: ${ELASTICSEARCH_PORT:9200}
+  scheme: ${ELASTICSEARCH_SCHEME:http}
+
+logging:
+  level:
+    com.anomaly: DEBUG
+    org.apache.kafka: WARN
+    co.elastic.clients: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  anomaly:
+    warning-threshold: 0.65
+    critical-threshold: 0.85
+  alert:
+    slack-webhook-url: ${SLACK_WEBHOOK_URL:}
+    rate-limit-minutes: 5        # Max 1 alert per service per N minutes
+    alert-recipients: ${ALERT_EMAILS:ops-team@company.com}
+  elasticsearch:
+    bulk-flush-ms:   500         # Flush bulk buffer every 500ms
+    bulk-flush-docs: 100         # Or when 100 docs are buffered
